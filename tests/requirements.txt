@@ -1,0 +1,2 @@
+# Only for interoperability testing. Not a Mortise runtime dependency.
+mcp==1.29.0
