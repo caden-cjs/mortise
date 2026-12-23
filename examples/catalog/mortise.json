@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "instance": "local",
+  "origin": "http://127.0.0.1:18791",
+  "capabilities": [
+    {
+      "id": "media.ingest_status",
+      "description": "查看指定节目的入库核验状态（演示）。",
+      "effect": "read",
+      "path": "/media/status",
+      "properties": {
+        "show": {
+          "type": "string",
+          "description": "节目编号，例如 demo。"
+        }
+      },
+      "required": [
+        "show"
+      ],
+      "version": "1",
+      "output": "节目编号、核验集数和来源。",
+      "permission": "media.read"
+    }
+  ]
+}
