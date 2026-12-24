@@ -2,6 +2,10 @@
 
 [锁定清单](../tenon-spec.json)是本仓唯一的采用版本记录。榫尺维护跨项目约束，Mortise 维护项目边界、验证入口及以后的子系统合同。
 
+## 研发入口
+
+按照锁定提交中的 SKILL.md、docs/engineering.md、docs/consensus.md 和 docs/evidence.md 开展研发。项目规则与历史教训由本仓维护，见 [AGENTS.md](../AGENTS.md) 和 [LESSONS.md](../LESSONS.md)。不复制上游正文或校验器，也不将卯座的业务与架构规则反向写成通用规范。
+
 ## 本次文档改动如何验收
 
 从 Mortise 根目录运行以下命令。第一条检查 JSON 格式，第二条确认锁定的提交能从指定仓库取得。第二条需要能访问 GitHub，不会修改任何远端。
