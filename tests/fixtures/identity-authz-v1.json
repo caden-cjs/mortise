@@ -1,0 +1,302 @@
+{
+  "contract": "mortise.identity-authz/1",
+  "context": {
+    "audience": "urn:example:media-prod",
+    "caller": "urn:example:mortise-prod-1",
+    "tenant": "tenant-red"
+  },
+  "cases": [
+    {
+      "name": "identity-resolve-request",
+      "kind": "identity_request",
+      "valid": true,
+      "message": {
+        "contract": "mortise.identity-authz/1",
+        "audience": "urn:example:media-prod",
+        "caller": "urn:example:mortise-prod-1",
+        "subject": "issuer-a:subject-42",
+        "tenantHint": "tenant-red"
+      },
+      "headers": {
+        "X-Mortise-Audience": "urn:example:media-prod",
+        "X-Mortise-Caller": "urn:example:mortise-prod-1",
+        "X-Mortise-Credential-Key": "service-key-2026-02"
+      },
+      "authorizationScheme": "Bearer"
+    },
+    {
+      "name": "identity-mapped-response",
+      "kind": "identity_response",
+      "valid": true,
+      "message": {
+        "contract": "mortise.identity-authz/1",
+        "audience": "urn:example:media-prod",
+        "caller": "urn:example:mortise-prod-1",
+        "status": "mapped",
+        "subject": "issuer-a:subject-42",
+        "tenant": "tenant-red",
+        "authority": "project-media",
+        "authorityRevision": "rev-17",
+        "evaluatedAt": "2026-12-28T08:00:00Z",
+        "validUntil": "2026-12-28T08:00:05Z"
+      }
+    },
+    {
+      "name": "identity-unmapped-response",
+      "kind": "identity_response",
+      "valid": true,
+      "message": {
+        "contract": "mortise.identity-authz/1",
+        "audience": "urn:example:media-prod",
+        "caller": "urn:example:mortise-prod-1",
+        "status": "unmapped",
+        "authority": "project-media",
+        "authorityRevision": "rev-17",
+        "evaluatedAt": "2026-12-28T08:00:00Z",
+        "validUntil": "2026-12-28T08:00:05Z"
+      }
+    },
+    {
+      "name": "show-read-decision-request",
+      "kind": "decision_request",
+      "valid": true,
+      "message": {
+        "contract": "mortise.identity-authz/1",
+        "audience": "urn:example:media-prod",
+        "caller": "urn:example:mortise-prod-1",
+        "subject": "issuer-a:subject-42",
+        "tenant": "tenant-red",
+        "action": "show.read",
+        "resource": {
+          "type": "show",
+          "id": "demo"
+        }
+      }
+    },
+    {
+      "name": "show-read-allow-response",
+      "kind": "decision_response",
+      "valid": true,
+      "message": {
+        "contract": "mortise.identity-authz/1",
+        "audience": "urn:example:media-prod",
+        "caller": "urn:example:mortise-prod-1",
+        "decision": "allow",
+        "subject": "issuer-a:subject-42",
+        "tenant": "tenant-red",
+        "action": "show.read",
+        "resource": {
+          "type": "show",
+          "id": "demo"
+        },
+        "policyRevision": "policy-31",
+        "evaluatedAt": "2026-12-28T08:00:00Z",
+        "validUntil": "2026-12-28T08:00:05Z"
+      }
+    },
+    {
+      "name": "explicit-deny-response",
+      "kind": "decision_response",
+      "valid": true,
+      "message": {
+        "contract": "mortise.identity-authz/1",
+        "audience": "urn:example:media-prod",
+        "caller": "urn:example:mortise-prod-1",
+        "decision": "deny",
+        "subject": "issuer-a:subject-42",
+        "tenant": "tenant-red",
+        "action": "show.read",
+        "resource": {
+          "type": "show",
+          "id": "demo"
+        },
+        "policyRevision": "policy-31",
+        "evaluatedAt": "2026-12-28T08:00:00Z",
+        "validUntil": "2026-12-28T08:00:05Z"
+      }
+    },
+    {
+      "name": "unknown-contract-version",
+      "kind": "decision_response",
+      "valid": false,
+      "reason": "unknown contract version",
+      "message": {
+        "contract": "mortise.identity-authz/2",
+        "audience": "urn:example:media-prod",
+        "caller": "urn:example:mortise-prod-1",
+        "decision": "allow",
+        "subject": "issuer-a:subject-42",
+        "tenant": "tenant-red",
+        "action": "show.read",
+        "resource": {
+          "type": "show",
+          "id": "demo"
+        },
+        "policyRevision": "policy-31",
+        "evaluatedAt": "2026-12-28T08:00:00Z",
+        "validUntil": "2026-12-28T08:00:05Z"
+      }
+    },
+    {
+      "name": "unknown-field",
+      "kind": "decision_response",
+      "valid": false,
+      "reason": "v1 rejects unknown fields",
+      "message": {
+        "contract": "mortise.identity-authz/1",
+        "audience": "urn:example:media-prod",
+        "caller": "urn:example:mortise-prod-1",
+        "decision": "allow",
+        "subject": "issuer-a:subject-42",
+        "tenant": "tenant-red",
+        "action": "show.read",
+        "resource": {
+          "type": "show",
+          "id": "demo"
+        },
+        "policyRevision": "policy-31",
+        "evaluatedAt": "2026-12-28T08:00:00Z",
+        "validUntil": "2026-12-28T08:00:05Z",
+        "grantAllTenants": true
+      }
+    },
+    {
+      "name": "cross-tenant-decision-request",
+      "kind": "decision_request",
+      "valid": false,
+      "reason": "tenant must match resolved identity mapping",
+      "message": {
+        "contract": "mortise.identity-authz/1",
+        "audience": "urn:example:media-prod",
+        "caller": "urn:example:mortise-prod-1",
+        "subject": "issuer-a:subject-42",
+        "tenant": "tenant-blue",
+        "action": "show.read",
+        "resource": {
+          "type": "show",
+          "id": "demo"
+        }
+      }
+    },
+    {
+      "name": "implicit-tenant-decision-request",
+      "kind": "decision_request",
+      "valid": false,
+      "reason": "tenant is required; no default tenant",
+      "message": {
+        "contract": "mortise.identity-authz/1",
+        "audience": "urn:example:media-prod",
+        "caller": "urn:example:mortise-prod-1",
+        "subject": "issuer-a:subject-42",
+        "action": "show.read",
+        "resource": {
+          "type": "show",
+          "id": "demo"
+        }
+      }
+    },
+    {
+      "name": "unsupported-action",
+      "kind": "decision_request",
+      "valid": false,
+      "reason": "v1 action is show.read only",
+      "message": {
+        "contract": "mortise.identity-authz/1",
+        "audience": "urn:example:media-prod",
+        "caller": "urn:example:mortise-prod-1",
+        "subject": "issuer-a:subject-42",
+        "tenant": "tenant-red",
+        "action": "show.write",
+        "resource": {
+          "type": "show",
+          "id": "demo"
+        }
+      }
+    },
+    {
+      "name": "invalid-decision-value",
+      "kind": "decision_response",
+      "valid": false,
+      "reason": "decision must be allow or deny",
+      "message": {
+        "contract": "mortise.identity-authz/1",
+        "audience": "urn:example:media-prod",
+        "caller": "urn:example:mortise-prod-1",
+        "decision": "unknown",
+        "subject": "issuer-a:subject-42",
+        "tenant": "tenant-red",
+        "action": "show.read",
+        "resource": {
+          "type": "show",
+          "id": "demo"
+        },
+        "policyRevision": "policy-31",
+        "evaluatedAt": "2026-12-28T08:00:00Z",
+        "validUntil": "2026-12-28T08:00:05Z"
+      }
+    },
+    {
+      "name": "missing-revocation-freshness",
+      "kind": "decision_response",
+      "valid": false,
+      "reason": "authority response requires revision and freshness fields",
+      "message": {
+        "contract": "mortise.identity-authz/1",
+        "audience": "urn:example:media-prod",
+        "caller": "urn:example:mortise-prod-1",
+        "decision": "allow",
+        "subject": "issuer-a:subject-42",
+        "tenant": "tenant-red",
+        "action": "show.read",
+        "resource": {
+          "type": "show",
+          "id": "demo"
+        }
+      }
+    },
+    {
+      "name": "audience-binding-mismatch",
+      "kind": "decision_response",
+      "valid": false,
+      "reason": "response binding must match the request",
+      "message": {
+        "contract": "mortise.identity-authz/1",
+        "audience": "urn:example:other-service",
+        "caller": "urn:example:mortise-prod-1",
+        "decision": "allow",
+        "subject": "issuer-a:subject-42",
+        "tenant": "tenant-red",
+        "action": "show.read",
+        "resource": {
+          "type": "show",
+          "id": "demo"
+        },
+        "policyRevision": "policy-31",
+        "evaluatedAt": "2026-12-28T08:00:00Z",
+        "validUntil": "2026-12-28T08:00:05Z"
+      }
+    },
+    {
+      "name": "valid-until-before-evaluation",
+      "kind": "decision_response",
+      "valid": false,
+      "reason": "validUntil must follow evaluatedAt",
+      "message": {
+        "contract": "mortise.identity-authz/1",
+        "audience": "urn:example:media-prod",
+        "caller": "urn:example:mortise-prod-1",
+        "decision": "allow",
+        "subject": "issuer-a:subject-42",
+        "tenant": "tenant-red",
+        "action": "show.read",
+        "resource": {
+          "type": "show",
+          "id": "demo"
+        },
+        "policyRevision": "policy-31",
+        "evaluatedAt": "2026-12-28T08:00:00Z",
+        "validUntil": "2026-12-28T07:59:59Z"
+      }
+    }
+  ]
+}
