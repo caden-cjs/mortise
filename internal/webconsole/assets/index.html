@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Mortise 本机控制台</title>
+  <link rel="stylesheet" href="/assets/console.css">
+  <script defer src="/assets/console.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">M</span><div><strong>Mortise</strong><span>只读控制台</span></div></div>
+    <div class="top-state"><span class="pulse" id="pulse"></span><span id="sync-label">正在连接</span><time id="sync-time"></time></div>
+  </header>
+  <main>
+    <section class="overview" aria-labelledby="overview-title">
+      <div class="section-heading"><div><p class="eyebrow">LOCAL NODE</p><h1 id="overview-title">节点概览</h1></div><span class="status" id="node-status">读取中</span></div>
+      <div class="node-line"><div class="node-icon" aria-hidden="true">M</div><div class="node-copy"><strong>本机节点</strong><code id="local-peer">等待快照</code></div><div class="metric"><strong id="online-count">—</strong><span>直连在线</span></div><div class="metric"><strong id="peer-count">—</strong><span>已发现节点</span></div></div>
+    </section>
+    <section class="topology" aria-labelledby="topology-title">
+      <div class="section-heading"><div><p class="eyebrow">DIRECT CONNECTIONS</p><h2 id="topology-title">直连拓扑</h2></div><span class="subtle" id="topology-summary">等待节点</span></div>
+      <div class="topology-canvas"><div class="topology-local"><span class="dot online"></span><strong>本机</strong><code id="topology-local-id">—</code></div><div class="topology-links" id="topology-links" aria-hidden="true"></div><div class="topology-peers" id="topology-peers"><div class="empty">尚未发现直连节点</div></div></div>
+    </section>
+    <section class="peer-section" aria-labelledby="peers-title">
+      <div class="section-heading"><div><p class="eyebrow">PEERS</p><h2 id="peers-title">节点列表</h2></div><div class="segmented" role="group" aria-label="筛选节点"><button type="button" class="selected" data-filter="all">全部</button><button type="button" data-filter="online">在线</button><button type="button" data-filter="offline">离线</button></div></div>
+      <div class="table-wrap"><table><thead><tr><th>节点标识</th><th>状态</th><th>直连</th><th>最近发现</th></tr></thead><tbody id="peer-rows"><tr><td colspan="4" class="empty">等待快照</td></tr></tbody></table></div>
+    </section>
+    <section class="events" aria-labelledby="events-title">
+      <div class="section-heading"><div><p class="eyebrow">ACTIVITY</p><h2 id="events-title">事件记录</h2></div><span class="subtle" id="event-range"></span></div>
+      <ol id="event-list" class="event-list"><li class="empty">暂无事件</li></ol>
+    </section>
+    <footer><span>本地只读视图</span><span>数据仅来自当前进程的 libp2p 直连状态</span></footer>
+  </main>
+</body>
+</html>
