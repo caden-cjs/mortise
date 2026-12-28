@@ -22,8 +22,11 @@ func run(args []string, in io.Reader, out, diag io.Writer) int {
 	}
 	a := flags.Args()
 	if len(a) == 0 {
-		fmt.Fprintln(diag, "usage: mortise [-config file] list | describe ID | call ID [JSON] | mcp")
+		fmt.Fprintln(diag, "usage: mortise [-config file] list | describe ID | call ID [JSON] | mcp | discover [--web]")
 		return 2
+	}
+	if a[0] == "discover" {
+		return runDiscovery(a, out, diag)
 	}
 	node, e := capability.Load(*config, os.Getenv("MORTISE_TOKEN"))
 	if e != nil {

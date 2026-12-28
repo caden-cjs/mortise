@@ -1,12 +1,16 @@
 # 能力入口 v0.1（L2 合同）
 
+局域网节点发现由独立的[发现合同](discovery-runtime.md)管理；它不改变 CLI/MCP 能力入口、授权或 `capability.Node.Call` 语义。
+
+服务提供方接入步骤、安全责任与 `media.ingest_status` 示例见[自研服务接口开发指南](service-development.md)；本合同继续唯一维护 Mortise 调用侧规则。
+
 ## 一个业务实现，两种入口
 
 应用负责一个有明确权限和结果语义的 HTTP 接口。节点所有者在受信清单里显式登记它及其属性；CLI 和 MCP 从同一清单生成描述，实际调用走同一个 `capability.Node.Call`。不扫描 OpenAPI，不代理任意 URL，不加载 shell 或第三方代码。该清单只包含本实例选择公布的能力；不要放密钥。节点无需连接中央注册表。
 
 - 有源码：应用使用任何语言，在原进程增加或复用一个符合合同的 HTTP GET。Go 应用也可导入 `github.com/caden-cjs/mortise/capability`。
 - 无源码：如果现有接口不符合回执或鉴权约定，可在同机配一个只读 HTTP 适配器，将原服务的权限和结果映射为该合同。**不是任意旧接口配个 URL 就自动安全可用。**
-- 交付形态：一个无第三方 Go 依赖的二进制；CLI 按次启动，MCP 由客户端作为 stdio 子进程启动。HTTP 是业务接入接口，本版没有公共 HTTP 代理或跨节点注册中心。
+- 交付形态：原有 CLI/MCP 能力入口不依赖第三方 Go 库；Mortise 二进制额外携带供独立 `discover` 子命令使用的 libp2p 依赖。CLI 按次启动，MCP 由客户端作为 stdio 子进程启动，`discover` 独立长驻。HTTP 是业务接入接口，本版没有公共 HTTP 代理或跨节点注册中心。
 
 ## 清单与输入
 
